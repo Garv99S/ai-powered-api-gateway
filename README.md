@@ -112,7 +112,7 @@ ai-powered-api-gateway/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ai-powered-api-gateway.git
+git clone https://github.com/Garv99S/ai-powered-api-gateway.git
 
 cd ai-powered-api-gateway
 ```
