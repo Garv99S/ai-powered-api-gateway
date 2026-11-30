@@ -11,12 +11,12 @@ def test_root_endpoint():
 
     assert response.status_code == 200
 
-    assert response.json()["version"] == "0.1.0"
+    assert response.json()["version"] == "0.2.0"
 
 
 def test_liveness_endpoint():
 
-    response = client.get("/health/live")   
+    response = client.get("/health/live")
 
     assert response.status_code == 200
 
