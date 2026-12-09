@@ -1,11 +1,16 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
 
-client = TestClient(app)
+
+@pytest.fixture(scope="module")
+def client():
+    with TestClient(app) as test_client:
+        yield test_client
 
 
-def test_root_endpoint():
+def test_root_endpoint(client):
 
     response = client.get("/")
 
@@ -14,7 +19,7 @@ def test_root_endpoint():
     assert response.json()["version"] == "0.2.0"
 
 
-def test_liveness_endpoint():
+def test_liveness_endpoint(client):
 
     response = client.get("/health/live")
 
