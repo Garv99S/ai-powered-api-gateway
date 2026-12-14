@@ -5,11 +5,6 @@ from app.services.redis_client import check_redis_connection
 router = APIRouter(prefix="/health", tags=["Health"])
 
 
-from fastapi import APIRouter, HTTPException, Request
-
-router = APIRouter(prefix="/health", tags=["Health"])
-
-
 @router.get("/live")
 async def liveness_check():
     return {"status": "alive", "service": "ai-api-gateway"}
